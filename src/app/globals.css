@@ -1,26 +1,350 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --main-color: #06b6d4;
+  --main-color-dark: #0891b2;
+  --accent-color: #3b82f6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
+
+/* ── DARK MODE (default) ── */
+body {
+  background-color: #070d19;
+  color: #e2e8f0;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+main,
+section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* ── LIGHT MODE ── */
+body.light {
+  background-color: #f1f5fe;
+  color: #0f172a;
+}
+
+/* Light mode: fix all gray/muted text to be readable on light bg */
+body.light .text-gray-400,
+body.light .text-gray-300 {
+  color: #475569 !important; /* slate-600 — readable on white */
+}
+body.light .text-gray-500 {
+  color: #64748b !important; /* slate-500 */
+}
+body.light .text-gray-600 {
+  color: #334155 !important; /* slate-700 */
+}
+body.light .text-gray-400.hover\:text-white:hover,
+body.light .text-gray-300.hover\:text-white:hover {
+  color: #0f172a !important;
+}
+body.light .text-white {
+  color: #0f172a;
+}
+/* Navbar links in light mode */
+body.light nav .text-gray-300 {
+  color: #1e293b !important;
+}
+body.light nav .hover\:text-cyan-400:hover {
+  color: #0891b2 !important;
+}
+/* Section headings stay dark */
+body.light h1, body.light h2, body.light h3, body.light h4 {
+  color: #0f172a;
+}
+/* Subtext under headings */
+body.light p.text-gray-400,
+body.light p.text-gray-300 {
+  color: #475569 !important;
+}
+/* Card value text */
+body.light span.text-gray-300 {
+  color: #1e293b !important;
+}
+/* Blog, testimonial card text */
+body.light .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0c1628; }
+::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 3px; }
+body.light ::-webkit-scrollbar-track { background: #dde6f7; }
+::selection { background: #06b6d4; color: #fff; }
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(6, 182, 212, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+}
+body.light .glass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  box-shadow: 0 4px 24px rgba(6, 182, 212, 0.08), 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* ── GRADIENT TEXT ── */
+.gradient-text {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* gradient-text stays the same on both modes — it's already vivid enough */
+
+/* ── SECTION BACKGROUNDS ── */
+/* Alternating subtle section bg in light mode */
+body.light section:nth-child(even) {
+  background-color: rgba(255,255,255,0.5);
+}
+
+/* ── SKILLS TAB BUTTONS ── */
+body.light button.glass {
+  color: #334155 !important;
+  background: rgba(255,255,255,0.9) !important;
+}
+body.light button.glass:hover {
+  color: #0891b2 !important;
+}
+
+body.light input.glass,
+body.light textarea.glass {
+  color: #0f172a !important;
+}
+
+body.light input.glass::placeholder,
+body.light textarea.glass::placeholder {
+  color: #64748b !important;
+}
+
+body.light .mobile-menu-toggle {
+  color: #0f172a;
+}
+
+/* ── TECH TAG CHIPS ── */
+body.light .bg-cyan-500\/10 {
+  background-color: rgba(6, 182, 212, 0.12) !important;
+}
+body.light .text-cyan-300 {
+  color: #0891b2 !important;
+}
+
+/* ── INFO GRID CARDS IN ABOUT ── */
+body.light .text-cyan-400 {
+  color: #0891b2 !important;
+}
+
+/* ── BLOG/TESTIMONIAL CARD DATE ── */
+body.light .text-xs.text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* ── ACTIVE NAV LINK ── */
+body.light .text-cyan-400.font-semibold {
+  color: #0891b2 !important;
+}
+
+/* ── BORDER COLORS ── */
+body.light .border-cyan-500\/10 { border-color: rgba(6,182,212,0.25) !important; }
+body.light .border-cyan-500\/20 { border-color: rgba(6,182,212,0.3) !important; }
+body.light .border-white\/5 { border-color: rgba(0,0,0,0.08) !important; }
+
+/* ── CTA BUTTONS ── */
+body.light .bg-cyan-500,
+body.light .bg-cyan-600 {
+  background-color: #0891b2 !important;
+  color: #ffffff !important;
+}
+body.light .hover\:bg-cyan-400:hover,
+body.light .hover\:bg-cyan-700:hover {
+  background-color: #06b6d4 !important;
+}
+
+/* ── HERO SECTION BACKGROUND OVERRIDE ── */
+body.light .from-cyan-900\/20 { --tw-gradient-from: rgba(8, 145, 178, 0.08) !important; }
+body.light .to-blue-900\/10 { --tw-gradient-to: rgba(29, 78, 216, 0.06) !important; }
+
+/* ── GLOW ── */
+.cyan-glow { box-shadow: 0 0 30px rgba(6, 182, 212, 0.3); }
+
+/* ── HOVER UNDERLINE ── */
+.hover-underline { position: relative; }
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #06b6d4;
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* ── SCROLL PROGRESS ── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+  transform-origin: left center;
+  will-change: transform;
+  z-index: 9999;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor-dot, #cursor-outline {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  border-radius: 50%;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+}
+#cursor-dot { width: 8px; height: 8px; background: #06b6d4; }
+#cursor-outline {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(6, 182, 212, 0.6);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+#cursor-outline.hovered {
+  width: 60px;
+  height: 60px;
+  background: rgba(6, 182, 212, 0.1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #cursor-dot,
+  #cursor-outline {
+    display: block;
+  }
+}
+
+@media (max-width: 767px), (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  #cursor-dot,
+  #cursor-outline {
+    display: none;
+  }
+
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ── LENIS ── */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.mobile-menu-shell {
+  border-top: 1px solid rgba(6, 182, 212, 0.25);
+  background: rgba(7, 19, 35, 0.98);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mobile-menu-panel {
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: #081827;
+}
+
+.mobile-menu-link {
+  color: #f8fafc;
+}
+
+.mobile-menu-link:hover {
+  background: rgba(6, 182, 212, 0.1);
+  color: #67e8f9;
+}
+
+.mobile-menu-link-active {
+  background: rgba(6, 182, 212, 0.15);
+  color: #67e8f9;
+  box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.3);
+}
+
+body.light .mobile-menu-shell {
+  border-top-color: rgba(6, 182, 212, 0.22);
+  background: rgba(241, 245, 254, 0.98);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.12);
+}
+
+body.light .mobile-menu-panel {
+  border-color: rgba(6, 182, 212, 0.22);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+body.light .mobile-menu-link {
+  color: #0f172a;
+}
+
+body.light .mobile-menu-link:hover {
+  background: rgba(6, 182, 212, 0.12);
+  color: #0891b2;
+}
+
+body.light .mobile-menu-link-active {
+  background: rgba(6, 182, 212, 0.14);
+  color: #0891b2;
+  box-shadow: inset 0 0 0 1px rgba(6, 182, 212, 0.28);
+}
+
+/* ── FOOTER ── */
+.footer-root {
+  background: #070d19;
+}
+.footer-body {
+  background: linear-gradient(180deg, rgba(6,182,212,0.03) 0%, transparent 100%);
+}
+.footer-bottom-bar {
+  background: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-heading { color: #94a3b8; letter-spacing: 0.12em; }
+.footer-desc { color: #64748b; }
+.footer-link { color: #64748b; }
+.footer-link:hover { color: #22d3ee; }
+.footer-contact-item { color: #64748b; }
+.footer-contact-item:hover { color: #22d3ee; }
+.footer-copy { color: #475569; }
+.footer-logo { border: 1px solid rgba(6,182,212,0.2); }
+
+/* light mode footer */
+body.light .footer-root { background: #e8f0fb; }
+body.light .footer-body { background: linear-gradient(180deg, rgba(6,182,212,0.05) 0%, transparent 100%); }
+body.light .footer-bottom-bar { background: rgba(203,213,225,0.5); border-top: 1px solid rgba(0,0,0,0.06); }
+body.light .footer-heading { color: #334155; }
+body.light .footer-desc { color: #475569; }
+body.light .footer-link { color: #475569; }
+body.light .footer-link:hover { color: #0891b2; }
+body.light .footer-contact-item { color: #475569; }
+body.light .footer-contact-item:hover { color: #0891b2; }
+body.light .footer-copy { color: #64748b; }
+body.light .footer-logo { border-color: rgba(6,182,212,0.3); }

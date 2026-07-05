@@ -1,0 +1,18 @@
+
+> mesbahghalib-next@0.1.0 dev
+> next dev -p 3001
+
+▲ Next.js 16.2.7 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.0.109:3001
+- Environments: .env.local
+✓ Ready in 481ms
+
+ GET / 200 in 572ms (next.js: 192ms, application-code: 379ms)
+ GET / 200 in 95ms (next.js: 5ms, application-code: 90ms)
+✓ Compiled in 452ms
+ GET / 200 in 96ms (next.js: 5ms, application-code: 92ms)
+ GET / 200 in 153ms (next.js: 3ms, application-code: 150ms)
+✓ Compiled in 196ms
+ GET / 200 in 118ms (next.js: 78ms, application-code: 41ms)
+ GET / 200 in 659ms (next.js: 6ms, application-code: 652ms)

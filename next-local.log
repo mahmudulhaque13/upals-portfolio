@@ -1,0 +1,40 @@
+
+> mesbahghalib-next@0.1.0 dev
+> next dev --hostname 0.0.0.0 --port 3001
+
+▲ Next.js 16.2.7 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://0.0.0.0:3001
+- Environments: .env.local
+✓ Ready in 2.8s
+
+○ Compiling / ...
+ GET / 200 in 5.2s (next.js: 4.7s, application-code: 497ms)
+ GET / 200 in 105ms (next.js: 4ms, application-code: 100ms)
+✓ Compiled in 70ms
+ GET / 200 in 84ms (next.js: 49ms, application-code: 36ms)
+ GET / 200 in 165ms (next.js: 3ms, application-code: 162ms)
+ GET / 200 in 172ms (next.js: 5ms, application-code: 167ms)
+✓ Compiled in 456ms
+ GET / 200 in 43ms (next.js: 8ms, application-code: 35ms)
+ GET / 200 in 287ms (next.js: 40ms, application-code: 247ms)
+✓ Compiled in 173ms
+ GET / 200 in 143ms (next.js: 56ms, application-code: 87ms)
+✓ Compiled in 241ms
+ GET / 200 in 84ms (next.js: 17ms, application-code: 67ms)
+ GET / 200 in 375ms (next.js: 46ms, application-code: 329ms)
+✓ Compiled in 58ms
+ GET / 200 in 86ms (next.js: 47ms, application-code: 39ms)
+✓ Compiled in 129ms
+ GET / 200 in 180ms (next.js: 4ms, application-code: 177ms)
+✓ Compiled in 159ms
+ GET / 200 in 89ms (next.js: 50ms, application-code: 38ms)
+ GET / 200 in 195ms (next.js: 4ms, application-code: 191ms)
+ GET / 200 in 101ms (next.js: 3ms, application-code: 98ms)
+ GET / 200 in 139ms (next.js: 3ms, application-code: 136ms)
+ GET / 200 in 128ms (next.js: 4ms, application-code: 125ms)
+ GET / 200 in 119ms (next.js: 4ms, application-code: 115ms)
+✓ Compiled in 483ms
+ GET / 200 in 43ms (next.js: 8ms, application-code: 35ms)
+ GET / 200 in 419ms (next.js: 78ms, application-code: 341ms)
+[?25h
